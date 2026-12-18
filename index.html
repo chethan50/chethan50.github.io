@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chethan P · Voice AI, Computer Vision and Backend Developer</title>
+<meta name="description" content="Chethan P, final-year CSE student at RNSIT Bengaluru. Builds voice AI agents, computer vision systems and backends: VaaniShield, drone solar fault detection, WorkTap, CyberDefence AI.">
+<meta property="og:title" content="Chethan P · Portfolio">
+<meta property="og:description" content="Voice AI agents, computer vision systems and the backends behind them.">
+<meta property="og:url" content="https://chethan50.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23171544%22/%3E%3Ctext x=%2216%22 y=%2223%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2218%22 fill=%22%23ff8a7a%22%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1024;--ink:#fff;--soft:#d6d3ea;--dim:#a29dc9;--coral:#ff8a7a;--pink:#ff6fa5;--amber:#ffb36b;--mint:#5ee6c0;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.055);--deep:#0c0b1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(56px,7vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-weight:500;font-size:clamp(32px,4.6vw,52px);margin-bottom:12px;letter-spacing:-.01em}
+h3{font-weight:700;font-size:clamp(26px,3vw,38px)}
+.lead{color:var(--soft);font-size:17px;max-width:40em;margin:0 0 36px}
+.grad{background:linear-gradient(90deg,var(--coral),var(--amber) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(11,14,34,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav b{flex:none;font-family:"Space Grotesk";font-weight:700;font-size:19px;margin-right:auto}
+nav b i{font-style:normal;color:var(--coral)}
+.links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0}
+.links a:hover{color:var(--amber)}
+nav .cta{flex:none;text-decoration:none;font-weight:600;font-size:14px;background:linear-gradient(90deg,var(--coral),var(--amber));color:#1a0f1f;padding:10px 16px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 15% 0%,#14525c 0%,transparent 70%),radial-gradient(ellipse 55% 60% at 85% 5%,#5a2461 0%,transparent 70%),linear-gradient(180deg,#0a1230 0%,#171544 60%,#241a4e 100%)}
+.sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aurora{animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(40px)}}
+.copy{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,64px) max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:16px;background:rgba(12,11,30,.55);padding:6px 12px 6px 10px;border-radius:999px;border:1px solid var(--line)}
+.avail::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(94,230,192,.2)}
+.hero h1{font-weight:700;font-size:clamp(56px,8vw,104px);letter-spacing:-.03em}
+.role{font-family:"Space Grotesk";font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:14px 0;line-height:1.25}
+.copy p{color:var(--soft);font-size:17px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--line);background:rgba(12,11,30,.45);color:inherit}
+.btn.p{background:linear-gradient(90deg,var(--coral),var(--amber));border-color:transparent;color:#1a0f1f}
+.btn:hover{border-color:var(--amber)}
+.snap{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:14px;color:var(--dim)}
+.snap b{color:var(--ink);font-weight:600}
+.scene{position:relative;display:block;width:100%;height:auto;aspect-ratio:1200/430;min-height:340px;margin-top:-20px}
+.lbl{font:700 19px "Space Grotesk",sans-serif;fill:#fff;paint-order:stroke;stroke:#0c0b1e;stroke-width:5px;stroke-linejoin:round;cursor:pointer}
+a:hover>.lbl,.lbl:hover{fill:var(--amber)}
+.sub{font:500 13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:#0c0b1e;stroke-width:4px}
+.rings circle{transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite}
+.rings circle:nth-child(2){animation-delay:1s}.rings circle:nth-child(3){animation-delay:2s}
+@keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.bars rect,.wv i{transform-box:fill-box;transform-origin:center;animation:bar 1.2s ease-in-out infinite}
+@keyframes bar{50%{transform:scaleY(.4)}}
+.drone{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+.shoot{animation:shoot 9s linear infinite;opacity:0}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}97%{opacity:0;transform:translate(-260px,130px)}100%{opacity:0}}
+
+/* stats: three-colour blend */
+.stats{background:linear-gradient(100deg,var(--coral) 0%,var(--pink) 50%,var(--amber) 100%);color:#140f26;padding-block:clamp(28px,4vw,44px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat strong{display:block;font-family:"Space Grotesk";font-weight:700;font-size:clamp(36px,4.8vw,58px);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:15px;font-weight:500}
+
+/* project bands */
+.pb{position:relative}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.tags span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 10px;color:var(--soft)}
+li b{color:var(--ink);font-weight:600}
+.when{color:var(--dim);font-size:14px;margin-top:8px}
+.badge{display:inline-flex;margin-top:4px;font-size:14px;font-weight:700;color:#140f26;background:linear-gradient(90deg,var(--amber),#ffd98a);padding:6px 12px;border-radius:8px}
+.mtr{display:flex;align-items:baseline;gap:10px;margin:4px 0 14px;flex-wrap:wrap}
+.mtr strong{font-family:"Space Grotesk";font-size:clamp(36px,4.2vw,52px);color:var(--acc);line-height:1}
+.mtr span{color:var(--soft);font-size:15px}
+.gh{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.gh a{font-weight:600;color:var(--acc);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.gh a:hover{text-decoration:underline}
+.ch{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pb.flip .art{order:2}
+.art{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.art svg{display:block;width:100%;height:auto}
+
+/* workflow plate */
+.flowbox{margin-top:clamp(28px,4vw,48px);background:rgba(8,8,24,.35);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,30px)}
+.flowbox .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.flowbox .cap b{font-family:"Space Grotesk";font-size:20px;font-weight:700}
+.flowbox .cap span{color:var(--dim);font-size:14px}
+.flow{display:block;width:100%}
+.fn rect{fill:#1a1940;stroke:rgba(255,255,255,.35);stroke-width:1.2}
+.fn text{fill:#fff;font:600 15px Inter,"Noto Sans Devanagari","Noto Sans Kannada",sans-serif}
+.fn .k{fill:var(--soft);font-weight:400;font-size:13px}
+.fn.gate rect{fill:var(--acc);stroke:none}
+.fn.gate text,.fn.gate .k{fill:#140f26}
+.wire{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.5;stroke-dasharray:4 5}
+.chev{fill:var(--acc)}
+.dot{fill:var(--acc)}
+
+/* vaani */
+.vaani .ch{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.device{background:linear-gradient(160deg,#2e2a5e,#141230);border:2px solid #3d3872;border-radius:38px;padding:14px;max-width:400px;margin-inline:auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.screen{background:var(--deep);border-radius:28px;padding:16px;min-height:540px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.top .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--amber));display:grid;place-items:center;color:#1a0f1f;font-weight:700;font-family:"Space Grotesk"}
+.top b{display:block;font-size:15px}.top small{color:var(--mint);font-size:13px}
+.seg{display:flex;gap:6px;margin-top:12px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--soft);font:500 14px Inter,"Noto Sans Devanagari","Noto Sans Kannada",sans-serif;cursor:pointer;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1a0f1f;font-weight:600}
+.seg.sc button[aria-pressed=true]{background:rgba(255,255,255,.1);border-color:var(--amber);color:#fff}
+.msgs{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:14px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .35s ease-out}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--coral),var(--pink));color:#1a0f1f;border-bottom-right-radius:4px}
+.m.v{align-self:flex-start;background:rgba(255,255,255,.08);border-bottom-left-radius:4px}
+.m.a{align-self:flex-start;background:#3a2a12;border:1px solid var(--amber);border-bottom-left-radius:4px}
+.m.ok{border:1px solid var(--mint)}
+.m small{display:block;font-size:13px;opacity:.85;margin-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.wv{align-self:flex-start;display:flex;align-items:center;gap:4px;height:40px;padding:0 14px;background:rgba(255,255,255,.08);border-radius:16px}
+.wv i{display:block;width:4px;height:20px;border-radius:2px;background:var(--coral)}
+.wv i:nth-child(2){animation-delay:.15s;height:28px}.wv i:nth-child(3){animation-delay:.3s}.wv i:nth-child(4){animation-delay:.45s;height:14px}.wv i:nth-child(5){animation-delay:.6s}
+.mic{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.mic button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--coral),var(--amber));cursor:pointer;display:grid;place-items:center;flex:none}
+.mic span{color:var(--dim);font-size:14px}
+.note{font-size:13px;color:var(--dim);text-align:center;margin-top:12px}
+
+/* journey, skills, awards */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--amber),var(--coral))}
+.st{position:relative;padding:44px 18px 0 0}
+.st::before{content:"";position:absolute;top:7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--dim)}
+.st.hi::before{border-color:var(--coral);background:var(--coral)}
+.st .y{font-family:"Space Grotesk";font-size:28px;font-weight:700}
+.st.hi .y{color:var(--coral)}
+.st p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.sg{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.sg h3{font-size:17px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.08)}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:28px}
+.a{border-radius:20px;padding:26px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);position:relative;overflow:hidden}
+.a svg{position:absolute;right:-10px;top:-10px;width:110px;height:110px;opacity:.2}
+.a .big{font-size:clamp(34px,4vw,48px);font-weight:700}
+.a b{display:block;margin-top:10px;font-size:17px}
+.a span{color:var(--soft);font-size:15px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft)}
+.certs b{color:var(--ink);margin-right:6px}
+.certs span{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-size:15px;background:var(--card)}
+
+/* contact: sunrise blend */
+.contact{background:linear-gradient(180deg,#ff8a7a 0%,#ff9e78 45%,#ffc27a 100%);color:#140f26;padding-bottom:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,72px);font-weight:700}
+.contact p{font-size:18px;margin:16px 0 0;max-width:34em}
+.contact .btn{border-color:#140f26;color:#140f26;background:transparent}
+.contact .btn.p{background:#140f26;color:#fff}
+.mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-weight:600;font-size:17px}
+.mail button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #140f26;background:transparent;font:600 14px Inter,sans-serif;color:#140f26;cursor:pointer}
+.dawn{display:block;width:100%;height:clamp(90px,12vw,160px);margin-top:clamp(32px,5vw,64px)}
+footer{padding:24px max(5vw,16px);color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#0c0b1e}
+
+@media(max-width:900px){
+  .copy,.ch,.vaani .ch,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .copy{padding-bottom:8px}
+  .scene{aspect-ratio:auto;height:380px;margin-top:0}
+  .pb.flip .art{order:0}
+  .aw{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tl::before{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--mint),var(--amber),var(--coral))}
+  .st{padding:0 0 22px 40px}.st::before{top:6px}
+}
+@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}nav .cta{display:none}}
+@media(max-width:600px){.scene .lbl,.scene .sub{display:none}.scene{height:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <b>Chethan<i>.</i></b>
+  <div class="links"><a href="#vaani">VaaniShield</a><a href="#p-solar">Solar</a><a href="#p-orient">Reorientation</a><a href="#p-worktap">WorkTap</a><a href="#p-cyber">CyberDefence</a><a href="#journey">Journey</a><a href="#skills">Skills</a></div>
+  <a class="cta" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="au1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ee6c0" stop-opacity="0"/><stop offset=".3" stop-color="#5ee6c0"/><stop offset=".65" stop-color="#4fb8e6"/><stop offset="1" stop-color="#ff6fa5" stop-opacity="0"/></linearGradient>
+      <linearGradient id="au2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6fa5" stop-opacity="0"/><stop offset=".4" stop-color="#c86fe0"/><stop offset=".8" stop-color="#5ee6c0"/><stop offset="1" stop-color="#5ee6c0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g class="aurora" fill="none" stroke-linecap="round">
+      <path d="M-60 210C200 120 420 260 640 170S1020 90 1260 160" stroke="url(#au1)" stroke-width="70" opacity=".22"/>
+      <path d="M-60 300C240 230 470 330 720 250S1060 200 1260 250" stroke="url(#au2)" stroke-width="46" opacity=".18"/>
+      <path d="M-60 150C260 90 500 190 760 120S1080 70 1260 110" stroke="url(#au1)" stroke-width="22" opacity=".3"/>
+    </g>
+    <g id="stars" fill="#fff"></g>
+    <path class="shoot" d="M1000 60l-70 35" stroke="url(#trail)" stroke-width="2"/>
+    <circle cx="1150" cy="70" r="64" fill="#fff3e0" opacity=".08"/>
+    <circle cx="1150" cy="70" r="28" fill="#fff3e0"/>
+    <circle cx="1141" cy="63" r="5" fill="#f2dcc2"/><circle cx="1159" cy="80" r="3.5" fill="#f2dcc2"/>
+  </svg>
+  <div class="copy">
+    <div>
+      <div class="avail">Open to internships and 2027 new-grad roles</div>
+      <h1>Chethan P</h1>
+      <div class="role grad">I build voice AI agents, computer vision systems and the backends behind them.</div>
+    </div>
+    <div>
+      <p>Computer Science student at RNS Institute of Technology, Bengaluru. My best-known project, VaaniShield, lets people bank just by talking, in English, Hindi or Kannada.</p>
+      <div class="btns">
+        <a class="btn p" href="#vaani">Try the Vaani demo</a>
+        <a class="btn" href="https://github.com/chethan50">GitHub</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1mtjlwBA5kjA2n6lPHgAErPeBddZ_P1Lg">Demo videos</a>
+      </div>
+      <div class="snap"><span><b>B.E. CSE</b> · July 2027</span><span><b>CGPA</b> 8.51</span><span><b>Bengaluru</b>, India</span></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 270 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Night scene of Chethan's projects: a factory conveyor with a camera, a city with job-map pins, a phone speaking Hello, Namaste and Namaskara, a drone scanning solar panels, and a constellation shaped like a security shield">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171544" stop-opacity="0"/><stop offset=".35" stop-color="#241a4e"/><stop offset=".62" stop-color="#6a2a6a"/><stop offset=".745" stop-color="#ff8a7a"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3570"/><stop offset="1" stop-color="#181538"/></linearGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb36b" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f66c4"/><stop offset="1" stop-color="#1c2a66"/></linearGradient>
+    </defs>
+    <rect y="270" width="1200" height="430" fill="url(#sky)"/>
+    <g id="stars2" fill="#fff"></g>
+    <path d="M0 564 C140 532 250 548 380 534 S620 510 760 528 S1000 512 1200 536 V600 H0Z" fill="#3a2458"/>
+    <g id="city"></g>
+    <rect y="590" width="1200" height="110" fill="#0c0b1e"/>
+    <rect y="590" width="1200" height="2" fill="#ffb36b" opacity=".45"/>
+
+    <a href="#p-cyber"><g transform="translate(-250,170)">
+      <g stroke="#a29dc9" stroke-width="1.5" fill="none" opacity=".85">
+        <path d="M300 150L340 136L380 150L382 198L340 240L298 198Z"/>
+        <path d="M340 186L340 136M340 186L382 198M340 186L298 198M340 186L340 240"/>
+      </g>
+      <g fill="#fff"><circle class="tw" cx="300" cy="150" r="4"/><circle cx="340" cy="136" r="4"/><circle class="tw" cx="380" cy="150" r="4" style="animation-delay:1s"/><circle cx="382" cy="198" r="4"/><circle class="tw" cx="340" cy="240" r="4" style="animation-delay:2s"/><circle cx="298" cy="198" r="4"/></g>
+      <circle cx="340" cy="186" r="7" fill="#ff6fa5"/>
+      <text class="lbl" x="400" y="210">CyberDefence AI</text>
+      <text class="sub" x="400" y="230">2.8M traffic records</text>
+    </g></a>
+
+    <a href="#p-worktap">
+      <g transform="translate(430,536)"><path d="M0 0c-9-13-15-20-15-28a15 15 0 0 1 30 0c0 8-6 15-15 28z" fill="#5ee6c0"/><circle cy="-28" r="6" fill="#0c0b1e"/></g>
+      <g transform="translate(506,506)"><path d="M0 0c-9-13-15-20-15-28a15 15 0 0 1 30 0c0 8-6 15-15 28z" fill="#ffb36b"/><circle cy="-28" r="6" fill="#0c0b1e"/></g>
+      <g transform="translate(860,522)"><path d="M0 0c-9-13-15-20-15-28a15 15 0 0 1 30 0c0 8-6 15-15 28z" fill="#5ee6c0"/><circle cy="-28" r="6" fill="#0c0b1e"/></g>
+      <text class="lbl" x="420" y="478" text-anchor="middle">WorkTap</text>
+    </a>
+
+    <a href="#p-orient"><g transform="translate(0,160)">
+      <rect x="72" y="426" width="10" height="44" fill="#1c1838"/><rect x="290" y="426" width="10" height="44" fill="#1c1838"/>
+      <rect x="40" y="410" width="290" height="20" rx="10" fill="#2a2550" stroke="#a29dc9"/>
+      <g id="rollers" fill="#0c0b1e" stroke="#a29dc9"></g>
+      <g transform="translate(92,389)"><rect x="-21" y="-21" width="42" height="42" rx="2" fill="#c98a5a"/><rect x="-21" y="-21" width="42" height="9" fill="#e0a573"/><rect x="9" y="-12" width="12" height="33" fill="#a86c42"/><path d="M-4 12V-6M-10 0L-4 -7L2 0" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <rect x="207" y="276" width="8" height="134" fill="#3a3570"/>
+      <rect x="160" y="276" width="55" height="8" fill="#3a3570"/>
+      <rect x="160" y="284" width="34" height="22" rx="4" fill="#1f1c44" stroke="#a29dc9"/>
+      <circle cx="177" cy="306" r="5" fill="#ffb36b"/>
+      <path d="M170 310H184L206 366H148Z" fill="url(#beam)"/>
+      <g transform="translate(177,389) rotate(90)"><rect x="-21" y="-21" width="42" height="42" rx="2" fill="#c98a5a"/><rect x="-21" y="-21" width="42" height="9" fill="#e0a573"/><rect x="9" y="-12" width="12" height="33" fill="#a86c42"/><path d="M-4 12V-6M-10 0L-4 -7L2 0" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <rect x="150" y="362" width="54" height="54" rx="6" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-dasharray="5 4"/>
+      <g transform="translate(272,389)"><rect x="-21" y="-21" width="42" height="42" rx="2" fill="#c98a5a"/><rect x="-21" y="-21" width="42" height="9" fill="#e0a573"/><rect x="9" y="-12" width="12" height="33" fill="#a86c42"/><path d="M-4 12V-6M-10 0L-4 -7L2 0" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <text class="lbl" x="185" y="500" text-anchor="middle">Object reorientation</text>
+    </g></a>
+
+    <a href="#p-solar">
+      <g id="farm"></g>
+      <path id="scan" fill="url(#beam)"/>
+      <g class="drone"><g transform="translate(1040,456)">
+        <path d="M-46 -8H46" stroke="#a29dc9" stroke-width="4"/>
+        <ellipse cx="-46" cy="-14" rx="24" ry="4" fill="#d6d3ea" opacity=".55"/><ellipse cx="46" cy="-14" rx="24" ry="4" fill="#d6d3ea" opacity=".55"/>
+        <rect x="-49" y="-16" width="6" height="10" fill="#a29dc9"/><rect x="43" y="-16" width="6" height="10" fill="#a29dc9"/>
+        <ellipse rx="28" ry="12" fill="#2a2550" stroke="#a29dc9" stroke-width="2"/>
+        <path d="M-20 -6Q0 -14 20 -6" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>
+        <circle cy="12" r="6" fill="#0c0b1e" stroke="#ffb36b" stroke-width="2"/>
+      </g></g>
+      <text class="lbl" x="1040" y="416" text-anchor="middle">Solar fault detection</text>
+      <text class="sub" x="1040" y="392" text-anchor="middle">YOLOv8 + thermal camera</text>
+    </a>
+
+    <a href="#vaani"><g transform="translate(90,154)">
+      <g class="rings" fill="none" stroke="#ff8a7a" stroke-width="2"><circle cx="600" cy="350" r="120"/><circle cx="600" cy="350" r="120"/><circle cx="600" cy="350" r="120"/></g>
+      <ellipse cx="600" cy="464" rx="84" ry="9" fill="#000" opacity=".45"/>
+      <rect x="540" y="236" width="120" height="226" rx="22" fill="url(#metal)" stroke="#a29dc9" stroke-width="2"/>
+      <rect x="543" y="244" width="4" height="208" rx="2" fill="#fff" opacity=".18"/>
+      <rect x="550" y="252" width="100" height="196" rx="13" fill="#0c0b1e"/>
+      <rect x="583" y="243" width="34" height="5" rx="2.5" fill="#0c0b1e"/>
+      <text x="600" y="290" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">Vaani</text>
+      <text x="600" y="308" text-anchor="middle" fill="#5ee6c0" font-family="Inter,sans-serif" font-size="11">listening</text>
+      <g class="bars" fill="#ff8a7a"><rect x="568" y="334" width="6" height="18" rx="3"/><rect x="578" y="326" width="6" height="34" rx="3" style="animation-delay:.2s"/><rect x="588" y="318" width="6" height="50" rx="3" style="animation-delay:.4s" fill="#ffb36b"/><rect x="598" y="324" width="6" height="38" rx="3" style="animation-delay:.6s"/><rect x="608" y="316" width="6" height="54" rx="3" style="animation-delay:.8s" fill="#ffb36b"/><rect x="618" y="328" width="6" height="30" rx="3" style="animation-delay:1s"/><rect x="628" y="336" width="6" height="14" rx="3" style="animation-delay:1.2s"/></g>
+      <circle cx="600" cy="410" r="20" fill="#ff8a7a"/>
+      <rect x="595" y="399" width="10" height="16" rx="5" fill="#0c0b1e"/>
+      <path d="M590 409a10 10 0 0 0 20 0M600 419v5" stroke="#0c0b1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g font-size="16" font-weight="600" fill="#fff" text-anchor="middle">
+        <path d="M440 236h92a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-10l4 12-16-12h-70a12 12 0 0 1-12-12v-14a12 12 0 0 1 12-12z" fill="#1f1c44" stroke="#5ee6c0"/>
+        <text x="486" y="261" font-family="Inter,sans-serif">Hello</text>
+        <path d="M690 206h96a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-70l-16 12 4-12h-14a12 12 0 0 1-12-12v-14a12 12 0 0 1 12-12z" fill="#1f1c44" stroke="#ffb36b"/>
+        <text x="738" y="231" font-family="Noto Sans Devanagari,sans-serif">नमस्ते</text>
+        <path d="M700 266h112a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-86l-16 12 4-12h-14a12 12 0 0 1-12-12v-14a12 12 0 0 1 12-12z" fill="#1f1c44" stroke="#ff6fa5"/>
+        <text x="756" y="291" font-family="Noto Sans Kannada,sans-serif">ನಮಸ್ಕಾರ</text>
+      </g>
+      <text class="lbl" x="600" y="500" text-anchor="middle">VaaniShield</text>
+    </g></a>
+  </svg>
+</header>
+
+<section class="stats" aria-label="Highlights"><div class="wrap">
+  <div class="stat"><strong>30</strong><span>banking services done by voice in VaaniShield</span></div>
+  <div class="stat"><strong>3</strong><span>national competition finals and semi-finals</span></div>
+  <div class="stat"><strong>2,500+</strong><span>images I annotated to train YOLOv8 models</span></div>
+  <div class="stat"><strong>8.51</strong><span>CGPA out of 10 at RNSIT</span></div>
+</div></section>
+
+<!-- VaaniShield -->
+<section class="band pb vaani" id="vaani" style="--acc:#ff8a7a;background:linear-gradient(160deg,#0f2b3d 0%,#1b1a4a 50%,#3a1648 100%)"><div class="wrap">
+  <div class="ch">
+    <div>
+      <div class="kicker">Featured project</div>
+      <h2>VaaniShield: banking you can just talk to</h2>
+      <div class="tags"><span>Gnani.ai Prisma and Timbre</span><span>Python</span><span>FastAPI</span><span>Groq</span><span>Gemini</span><span>WebSockets</span></div>
+      <div class="mtr"><strong>30</strong><span>banking services done just by talking</span></div>
+      <ul>
+        <li>Customers speak <b>English, Hindi or Kannada</b>; Vaani fills transfers, FDs, cards, loans and support forms itself.</li>
+        <li>Nothing happens until the customer says <b>“confirm”</b>, and every amount is <b>checked against real account data</b>.</li>
+        <li>Personal details are <b>removed before any AI call</b>; a <b>5-model Groq/Gemini fallback chain</b> keeps it answering.</li>
+        <li><b>Live IPOs</b> from NSE, spending insights, EMI payments, card blocking and <b>real-time scam alerts</b>.</li>
+        <li>Interruptible hands-free chat and <b>voice ID</b>, so Vaani listens only to the account owner.</li>
+      </ul>
+      <div class="gh"><a href="https://github.com/chethan50/vaanishield">Code on GitHub →</a><a href="https://drive.google.com/drive/folders/1mtjlwBA5kjA2n6lPHgAErPeBddZ_P1Lg">Watch the demo →</a></div>
+    </div>
+    <div>
+      <div class="device">
+        <div class="screen">
+          <div class="top"><div class="av">V</div><div><b>Vaani</b><small>Online · voice ID verified</small></div></div>
+          <div class="seg sc" id="sc" role="group" aria-label="Scenario">
+            <button type="button" aria-pressed="true" data-s="pay">Send money</button>
+            <button type="button" aria-pressed="false" data-s="card">Block card</button>
+            <button type="button" aria-pressed="false" data-s="scam">Scam alert</button>
+          </div>
+          <div class="seg" id="lg" role="group" aria-label="Language">
+            <button type="button" aria-pressed="true" data-l="en">English</button>
+            <button type="button" aria-pressed="false" data-l="hi">हिंदी</button>
+            <button type="button" aria-pressed="false" data-l="kn">ಕನ್ನಡ</button>
+          </div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="mic"><button type="button" id="replay" aria-label="Replay conversation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a0f1f" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span>Tap to replay</span></div>
+        </div>
+      </div>
+      <div class="note">Example conversations showing how Vaani works</div>
+    </div>
+  </div>
+  <div class="flowbox"><div class="cap"><b>How Vaani handles one request</b><span>The highlighted step is the safety gate</span></div><svg class="flow" data-f="vaani" role="img" aria-label="Vaani workflow"></svg></div>
+</div></section>
+
+<!-- Solar -->
+<section class="band pb" id="p-solar" style="--acc:#ffb36b;background:linear-gradient(160deg,#3a1648 0%,#2a1d4f 45%,#123447 100%)"><div class="wrap">
+  <div class="ch">
+    <div class="art"><svg viewBox="0 0 560 320" role="img" aria-label="Drone scanning a row of solar panels, one panel marked as a hot spot">
+      <defs><linearGradient id="dusk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a4a"/><stop offset=".6" stop-color="#6a2a6a"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient></defs>
+      <rect width="560" height="320" fill="url(#dusk1)"/><circle cx="470" cy="70" r="26" fill="#fff3e0"/>
+      <path d="M0 220C120 196 260 210 380 198S520 190 560 200V320H0Z" fill="#3a2458"/><rect y="236" width="560" height="84" fill="#0c0b1e"/>
+      <g stroke="#6f86c6" stroke-opacity=".7"><path d="M40 246h74l-12 26H28z" fill="url(#panel)"/><path d="M126 246h74l-12 26h-74z" fill="url(#panel)"/><path d="M212 246h74l-12 26h-74z" fill="#ff5d73"/><path d="M298 246h74l-12 26h-74z" fill="url(#panel)"/><path d="M384 246h74l-12 26h-74z" fill="url(#panel)"/><path d="M470 246h74l-12 26h-74z" fill="url(#panel)"/>
+        <path d="M20 282h86l-14 30H6z" fill="url(#panel)"/><path d="M118 282h86l-14 30h-86z" fill="url(#panel)"/><path d="M216 282h86l-14 30h-86z" fill="url(#panel)"/><path d="M314 282h86l-14 30h-86z" fill="url(#panel)"/><path d="M412 282h86l-14 30h-86z" fill="url(#panel)"/></g>
+      <path d="M236 132h16l48 114h-112z" fill="url(#beam)"/>
+      <g transform="translate(244,118)"><path d="M-54 -8H54" stroke="#a29dc9" stroke-width="4"/><ellipse cx="-54" cy="-14" rx="28" ry="4" fill="#d6d3ea" opacity=".6"/><ellipse cx="54" cy="-14" rx="28" ry="4" fill="#d6d3ea" opacity=".6"/><ellipse rx="32" ry="13" fill="#2a2550" stroke="#a29dc9" stroke-width="2"/><circle cy="13" r="6" fill="#0c0b1e" stroke="#ffb36b" stroke-width="2"/></g>
+      <g font-family="Inter,sans-serif" font-size="14" font-weight="600"><rect x="300" y="146" width="150" height="30" rx="15" fill="#ff5d73"/><text x="375" y="166" text-anchor="middle" fill="#140f26">Hot spot · row 1</text><rect x="24" y="24" width="96" height="30" rx="15" fill="#5ee6c0"/><text x="72" y="44" text-anchor="middle" fill="#140f26">Healthy</text><rect x="128" y="24" width="122" height="30" rx="15" fill="#ffb36b"/><text x="189" y="44" text-anchor="middle" fill="#140f26">Needs a check</text></g></svg></div>
+    <div>
+      <div class="kicker">Computer vision + GenAI</div>
+      <h3>Drone-based solar farm fault detection</h3>
+      <div class="when">Feb 2026 – May 2026</div>
+      <div class="tags"><span>Python</span><span>YOLOv8</span><span>Raspberry Pi</span><span>Ollama (Phi-3)</span></div>
+      <div class="mtr"><strong>1,500+</strong><span>images I collected and annotated</span></div>
+      <ul>
+        <li>The farm shows as <b>green, orange or red</b>. When a row underperforms, a <b>drone</b> photographs every panel with <b>RGB and thermal cameras</b>.</li>
+        <li>A Raspberry Pi checks each panel for <b>4 faults</b>: dust or droppings, leaves, uneven heating, circuit failure.</li>
+        <li>My part: annotation, fine-tuning YOLOv8, and the GenAI layer where <b>Phi-3</b> explains each fault and its fix.</li>
+      </ul>
+      <span class="badge">L&amp;T Techgium semi-finalist</span>
+      <div class="gh"><a href="https://github.com/chethan50/solar-farm-fault-detection">View on GitHub →</a></div>
+    </div>
+  </div>
+  <div class="flowbox"><div class="cap"><b>From a weak row to a closed repair ticket</b><span>The highlighted step runs on the drone's Raspberry Pi</span></div><svg class="flow" data-f="solar" role="img" aria-label="Solar fault detection workflow"></svg></div>
+</div></section>
+
+<!-- Reorientation -->
+<section class="band pb flip" id="p-orient" style="--acc:#ff6fa5;background:linear-gradient(160deg,#123447 0%,#1d1b52 50%,#43184a 100%)"><div class="wrap">
+  <div class="ch">
+    <div class="art"><svg viewBox="0 0 560 320" role="img" aria-label="Conveyor with a camera spotting a sideways box and a gripper turning it upright">
+      <defs><linearGradient id="fac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1b52"/><stop offset="1" stop-color="#4a1a4c"/></linearGradient></defs>
+      <rect width="560" height="320" fill="url(#fac)"/><rect y="250" width="560" height="70" fill="#0c0b1e"/>
+      <rect x="20" y="226" width="520" height="24" rx="12" fill="#1f1c44" stroke="#a29dc9"/>
+      <g fill="#0c0b1e" stroke="#a29dc9"><circle cx="44" cy="238" r="6"/><circle cx="104" cy="238" r="6"/><circle cx="164" cy="238" r="6"/><circle cx="224" cy="238" r="6"/><circle cx="284" cy="238" r="6"/><circle cx="344" cy="238" r="6"/><circle cx="404" cy="238" r="6"/><circle cx="464" cy="238" r="6"/><circle cx="516" cy="238" r="6"/></g>
+      <g><rect x="60" y="176" width="50" height="50" rx="2" fill="#c98a5a"/><rect x="60" y="176" width="50" height="11" fill="#e0a573"/><path d="M85 214V190M77 198l8-8 8 8" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <g transform="translate(280,201) rotate(90)"><rect x="-25" y="-25" width="50" height="50" rx="2" fill="#c98a5a"/><rect x="-25" y="-25" width="50" height="11" fill="#e0a573"/><path d="M0 13V-11M-8 -3l8-8 8 8" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <rect x="248" y="169" width="64" height="64" rx="8" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-dasharray="6 5"/>
+      <g><rect x="450" y="176" width="50" height="50" rx="2" fill="#c98a5a"/><rect x="450" y="176" width="50" height="11" fill="#e0a573"/><path d="M475 214V190M467 198l8-8 8 8" stroke="#5a3420" stroke-width="3" fill="none"/></g>
+      <rect x="170" y="40" width="10" height="186" fill="#3a3570"/><rect x="170" y="40" width="120" height="10" fill="#3a3570"/>
+      <rect x="258" y="50" width="44" height="28" rx="5" fill="#1f1c44" stroke="#a29dc9"/><circle cx="280" cy="78" r="6" fill="#ffb36b"/>
+      <path d="M270 84h20l30 84h-80z" fill="url(#beam)"/>
+      <path d="M340 150a60 60 0 0 0 0-84" stroke="#5ee6c0" stroke-width="3" fill="none"/><path d="M332 66l10-4 2 11" stroke="#5ee6c0" stroke-width="3" fill="none"/>
+      <text x="352" y="114" fill="#5ee6c0" font-family="Inter,sans-serif" font-size="14" font-weight="600">turn −90°</text>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#d6d3ea"><text x="85" y="290" text-anchor="middle">0° ✓</text><text x="280" y="290" text-anchor="middle" fill="#ff6fa5">90° ✗</text><text x="475" y="290" text-anchor="middle">0° ✓</text></g></svg></div>
+    <div>
+      <div class="kicker">Computer vision + robotics</div>
+      <h3>Automated object reorientation system</h3>
+      <div class="when">2025</div>
+      <div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Raspberry Pi</span><span>GPIO</span></div>
+      <div class="mtr"><strong>80–85%</strong><span>test accuracy across 4 orientations</span></div>
+      <ul>
+        <li>A camera above a production line checks that every product <b>reaches the end in the right orientation</b>.</li>
+        <li>My part: trained YOLOv8 on <b>1,000+ self-annotated images</b> to recognise 0°, 90°, 180° and −90°.</li>
+        <li>A <b>vacuum gripper</b> lifts a wrong one and a <b>stepper motor</b> turns it the shortest way back.</li>
+      </ul>
+      <span class="badge">Rank 4, Vishwakarma Awards 2025 (IIT Indore)</span>
+      <div class="gh"><a href="https://github.com/chethan50/object-reorientation-system">View on GitHub →</a></div>
+    </div>
+  </div>
+  <div class="flowbox"><div class="cap"><b>How a wrong-way product gets fixed</b><span>The highlighted step is my YOLOv8 model</span></div><svg class="flow" data-f="orient" role="img" aria-label="Object reorientation workflow"></svg></div>
+</div></section>
+
+<!-- WorkTap -->
+<section class="band pb" id="p-worktap" style="--acc:#5ee6c0;background:linear-gradient(160deg,#43184a 0%,#1b2352 50%,#0f3a40 100%)"><div class="wrap">
+  <div class="ch">
+    <div class="art"><svg viewBox="0 0 560 320" role="img" aria-label="Map with job pins and a UPI payment split of 30 percent in advance and 70 percent on completion">
+      <rect width="560" height="320" fill="#10283f"/>
+      <g stroke="#1d3a58" stroke-width="14" fill="none"><path d="M0 90H560M0 210H560M120 0V320M300 0V320M450 0V320"/></g>
+      <g fill="#173350"><rect x="20" y="16" width="86" height="60" rx="6"/><rect x="134" y="104" width="152" height="92" rx="6"/><rect x="314" y="16" width="122" height="60" rx="6"/><rect x="464" y="104" width="80" height="92" rx="6"/></g>
+      <g transform="translate(200,150)"><path d="M0 0c-12-17-20-26-20-37a20 20 0 0 1 40 0c0 11-8 20-20 37z" fill="#5ee6c0"/><circle cy="-37" r="8" fill="#0c0b1e"/></g>
+      <g transform="translate(380,70)"><path d="M0 0c-12-17-20-26-20-37a20 20 0 0 1 40 0c0 11-8 20-20 37z" fill="#ffb36b"/><circle cy="-37" r="8" fill="#0c0b1e"/></g>
+      <g transform="translate(70,200)"><path d="M0 0c-12-17-20-26-20-37a20 20 0 0 1 40 0c0 11-8 20-20 37z" fill="#5ee6c0"/><circle cy="-37" r="8" fill="#0c0b1e"/></g>
+      <g font-family="Inter,sans-serif" font-weight="600"><rect x="150" y="226" width="380" height="74" rx="14" fill="#0c0b1e" stroke="#a29dc9"/>
+        <text x="170" y="252" fill="#d6d3ea" font-size="13">UPI · straight to the worker</text>
+        <rect x="170" y="262" width="100" height="26" rx="6" fill="#5ee6c0"/><text x="220" y="280" text-anchor="middle" fill="#140f26" font-size="13">30% advance</text>
+        <rect x="276" y="262" width="236" height="26" rx="6" fill="#ffb36b"/><text x="394" y="280" text-anchor="middle" fill="#140f26" font-size="13">70% on completion</text></g></svg></div>
+    <div>
+      <div class="kicker">Backend + payments</div>
+      <h3>WorkTap: hyperlocal temporary jobs</h3>
+      <div class="when">Aug 2026 – present</div>
+      <div class="tags"><span>Python</span><span>Flask</span><span>PostgreSQL</span><span>Docker</span></div>
+      <div class="mtr"><strong>₹0</strong><span>held by the platform: workers are paid directly</span></div>
+      <ul>
+        <li>Local businesses post short-term jobs and nearby workers apply. Payment goes <b>straight through UPI</b>, 30% in advance and 70% on completion.</li>
+        <li>On-site check-in with a <b>one-time code</b>, phone verification, login protection, ratings, disputes and <b>DPDP privacy controls</b>.</li>
+      </ul>
+      <div class="gh"><a href="https://github.com/chethan50/worktap">View on GitHub →</a></div>
+    </div>
+  </div>
+  <div class="flowbox"><div class="cap"><b>A job from posting to final payment</b><span>The highlighted step proves the worker is on site</span></div><svg class="flow" data-f="worktap" role="img" aria-label="WorkTap workflow"></svg></div>
+</div></section>
+
+<!-- CyberDefence -->
+<section class="band pb flip" id="p-cyber" style="--acc:#ff6f7d;background:linear-gradient(160deg,#0f3a40 0%,#161a46 50%,#3d1430 100%)"><div class="wrap">
+  <div class="ch">
+    <div class="art"><svg viewBox="0 0 560 320" role="img" aria-label="Network graph with one attacking node flagged as DDoS and a shield in the middle">
+      <defs><linearGradient id="net" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121a40"/><stop offset="1" stop-color="#3d1430"/></linearGradient></defs>
+      <rect width="560" height="320" fill="url(#net)"/>
+      <g stroke="#3a3a6a" stroke-width="2"><path d="M60 60L160 150L80 260M160 150L280 150M420 60L280 150L430 260M430 260L510 170M420 60L510 170"/></g>
+      <g stroke="#ff6f7d" stroke-width="2" stroke-dasharray="5 5"><path d="M510 170L330 150"/></g>
+      <g fill="#a29dc9"><circle cx="60" cy="60" r="8"/><circle cx="160" cy="150" r="8"/><circle cx="80" cy="260" r="8"/><circle cx="420" cy="60" r="8"/><circle cx="430" cy="260" r="8"/></g>
+      <circle cx="510" cy="170" r="12" fill="#ff6f7d"/><circle cx="510" cy="170" r="22" fill="none" stroke="#ff6f7d" stroke-width="2" opacity=".6"/>
+      <path d="M280 86l48 17v37c0 31-21 51-48 62-27-11-48-31-48-62v-37z" fill="#5ee6c0"/><path d="M260 142l14 14 28-31" stroke="#0c0b1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g font-family="Inter,sans-serif" font-size="14" font-weight="600"><rect x="410" y="112" width="128" height="30" rx="15" fill="#ff6f7d"/><text x="474" y="132" text-anchor="middle" fill="#140f26">DDoS flagged</text><text x="24" y="300" fill="#d6d3ea" font-weight="500">Port scan · web attack · DDoS · more</text></g></svg></div>
+    <div>
+      <div class="kicker">Machine learning + security</div>
+      <h3>CyberDefence AI: network intrusion detection</h3>
+      <div class="when">Ongoing</div>
+      <div class="tags"><span>Python</span><span>Scikit-learn</span><span>Flask</span><span>JavaScript</span></div>
+      <div class="mtr"><strong>2.8M</strong><span>real traffic records (CIC-IDS2017)</span></div>
+      <ul>
+        <li>Reads network traffic, flags attacks and <b>names the type</b>: DDoS, port scan, web attack and more.</li>
+        <li>About <b>80% accuracy</b> on traffic from days it has never seen, on a web dashboard. Now improving detection of new attack types.</li>
+      </ul>
+      <div class="gh"><a href="https://github.com/chethan50/CyberDefenseAI">View on GitHub →</a></div>
+    </div>
+  </div>
+  <div class="flowbox"><div class="cap"><b>From raw traffic to a named attack</b><span>The highlighted step is the trained model's decision</span></div><svg class="flow" data-f="cyber" role="img" aria-label="CyberDefence AI workflow"></svg></div>
+</div></section>
+
+<section class="band" id="journey" style="background:linear-gradient(180deg,#3d1430 0%,#1a1846 35%,#0d1024 100%)"><div class="wrap">
+  <h2>Journey so far</h2>
+  <p class="lead">Strong school marks, then three years of building things that work outside the classroom.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="skills" style="background:linear-gradient(180deg,#0d1024 0%,#0f2b3d 100%)"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">What I reach for, grouped by the kind of problem.</p>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band" id="awards" style="background:linear-gradient(180deg,#0f2b3d 0%,#1b1a4a 55%,#3a1648 100%)"><div class="wrap">
+  <h2>Awards and certifications</h2>
+  <p class="lead">Final rounds at three national competitions.</p>
+  <div class="aw">
+    <div class="a"><svg viewBox="0 0 24 24" fill="#ffb36b"><path d="M7 3h10v4a5 5 0 0 1-10 0zM5 4h2v3H4V5zm12 0h2l1 1v2h-3zM11 13h2v4h3v3H8v-3h3z"/></svg><div class="big grad">Rank 4</div><b>Vishwakarma Awards 2025</b><span>IIT Indore · Object reorientation system</span></div>
+    <div class="a"><svg viewBox="0 0 24 24" fill="#ffb36b"><path d="M7 3h10v4a5 5 0 0 1-10 0zM5 4h2v3H4V5zm12 0h2l1 1v2h-3zM11 13h2v4h3v3H8v-3h3z"/></svg><div class="big grad">Semi-finalist</div><b>L&amp;T Techgium</b><span>Drone-based solar fault detection</span></div>
+    <div class="a"><svg viewBox="0 0 24 24" fill="#ffb36b"><path d="M7 3h10v4a5 5 0 0 1-10 0zM5 4h2v3H4V5zm12 0h2l1 1v2h-3zM11 13h2v4h3v3H8v-3h3z"/></svg><div class="big grad">Finalist</div><b>OdooX Hackathon 2025</b><span>National hackathon</span></div>
+  </div>
+  <div class="certs"><b>Certified:</b><span>NPTEL Ethical Hacking · IIT Kharagpur</span><span>NPTEL Demystifying Networking · IIT Bombay</span><span>Algorithmic Solutions · Coursera</span></div>
+</div></section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something.</h2>
+      <p>I'm looking for internships and 2027 new-grad roles in AI, voice agents and backend engineering, in Bengaluru or remote.</p>
+    </div>
+    <div>
+      <div class="btns">
+        <a class="btn p" href="mailto:cc402994@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/chethan50">GitHub</a>
+        <a class="btn" href="https://leetcode.com/u/chethan9480772896/">LeetCode</a>
+      </div>
+      <div class="mail"><span>cc402994@gmail.com</span><button type="button" id="copy">Copy email</button></div>
+    </div>
+  </div>
+  <svg class="dawn" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="600" cy="170" r="110" fill="#fff1c9"/>
+    <path id="dawnCity" fill="#0c0b1e"/>
+  </svg>
+</section>
+
+<footer><span>© 2026 Chethan P</span><span>Bengaluru, India</span></footer>
+
+<script>
+{
+  const NS="http://www.w3.org/2000/svg";
+  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e};
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // stars
+  const stars=document.getElementById("stars"),stars2=document.getElementById("stars2");
+  for(let i=0;i<30;i++)mk("circle",{cx:(rnd()*1200).toFixed(1),cy:(280+rnd()*180).toFixed(1),r:(rnd()*1.2+.4).toFixed(2),opacity:(rnd()*.5+.2).toFixed(2)},stars2);
+  for(let i=0;i<150;i++){const s=mk("circle",{cx:(rnd()*1200).toFixed(1),cy:(rnd()*800).toFixed(1),r:(rnd()*1.4+.4).toFixed(2),opacity:(rnd()*.6+.25).toFixed(2)},stars);if(i%7===0){s.setAttribute("class","tw");s.style.animationDelay=(rnd()*3).toFixed(2)+"s"}}
+
+  // city
+  const city=document.getElementById("city");
+  for(let x=290;x<1210;){const w=26+Math.round(rnd()*30),h=40+Math.round(rnd()*80);
+    mk("rect",{x,y:590-h,width:w,height:h,fill:rnd()>.5?"#1c1838":"#241f48"},city);
+    for(let wy=590-h+10;wy<582;wy+=14)for(let wx=x+6;wx<x+w-6;wx+=10)if(rnd()>.55)mk("rect",{x:wx,y:wy,width:4,height:6,fill:["#ff8a7a","#ffb36b","#5ee6c0"][Math.floor(rnd()*3)],opacity:(rnd()*.5+.35).toFixed(2)},city);
+    x+=w+4+Math.round(rnd()*6)}
+
+  const rl=document.getElementById("rollers");
+  for(let i=0;i<10;i++)mk("circle",{cx:54+i*29,cy:420,r:5},rl);
+
+  // solar farm
+  const farm=document.getElementById("farm");let target;
+  [0,1,2].forEach(r=>{const y=600+r*24,h=14+r*4,w=46+r*8,sk=10+r*2;
+    for(let x=880-r*30,i=0;x<1210;x+=w+10,i++){const bad=r===1&&i===2;
+      mk("path",{d:`M${x+sk} ${y}h${w}l${-sk} ${h}h${-w}z`,fill:bad?"#ff5d73":"url(#panel)",stroke:bad?"#ffd2a8":"#6f86c6","stroke-opacity":.7},farm);
+      mk("path",{d:`M${x+sk/2+w/2} ${y}v${h}M${x+sk/2} ${y+h/2}h${w}`,stroke:"#0f1730","stroke-width":1,opacity:.6},farm);
+      if(bad)target={x:x+sk/2+w/2,y:y+h}}});
+  if(target)document.getElementById("scan").setAttribute("d",`M1034 468H1046L${target.x+36} ${target.y}H${target.x-36}Z`);
+
+  // dawn skyline
+  let dd="M0 160";for(let x=0;x<1200;){const w=30+Math.round(rnd()*50),h=30+Math.round(rnd()*80);dd+=`V${160-h}H${x+w}`;x+=w}dd+="V160Z";
+  document.getElementById("dawnCity").setAttribute("d",dd);
+
+  // workflow diagrams: [title, note, gate]
+  const F={
+    vaani:[["You speak","English · हिंदी · ಕನ್ನಡ"],["Prisma STT","speech to text"],["Mask personal data","before any AI call"],["LLM picks a tool","5-model fallback chain"],["Tool fills the form","30 banking services"],["Check + “confirm”","nothing moves before this",1],["Action done","real account data"],["Timbre speaks back","natural voice reply"]],
+    solar:[["Row underperforms","dashboard turns orange/red"],["Alert names the row","shown on the dashboard"],["Drone flies there","straight to that row"],["RGB + thermal photos","every panel in the row"],["YOLOv8 on Raspberry Pi","checks 4 fault types",1],["Phi-3 explains","cause and how to fix"],["Repair ticket","assigned to a technician"],["Fix done","ticket closes"]],
+    orient:[["Product on the belt","moving down the line"],["Camera checks it","from above the conveyor"],["YOLOv8 orientation","0°, 90°, 180° or −90°",1],["Gripper lifts it","only if it faces wrong"],["Stepper turns it","the shortest way round"],["Back on the belt","conveyor restarts at once"]],
+    worktap:[["Business posts a job","short-term, nearby"],["Workers apply","from the neighbourhood"],["30% advance","UPI, straight to worker"],["One-time code","worker checks in on site",1],["Job completed","ratings and disputes"],["70% paid","platform never holds money"]],
+    cyber:[["Network traffic","flow records come in"],["Scikit-learn model","trained on 2.8M records"],["Attack or normal?","names DDoS, port scan…",1],["Web dashboard","~80% on unseen days"]]
+  };
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  function drawFlow(svg){
+    const steps=F[svg.dataset.f],W=Math.floor(svg.clientWidth);if(!W)return;
+    const G=34,MW=196,BH=64;
+    let cols=Math.max(1,Math.min(steps.length,Math.floor((W+G)/(MW+G))));
+    const rows=Math.ceil(steps.length/cols);cols=Math.ceil(steps.length/rows);const RG=cols===1?28:46;
+    const bw=(W-(cols-1)*G)/cols,H=rows*BH+(rows-1)*RG+8;
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+    const P=steps.map((s,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return{x:c*(bw+G),y:4+r*(BH+RG)}});
+    const C=P.map(p=>[p.x+bw/2,p.y+BH/2]);
+    const d="M"+C.map(c=>c.map(v=>v.toFixed(1)).join(" ")).join("L");
+    let h=`<path class="wire" d="${d}"/>`;
+    for(let i=0;i<C.length-1;i++){const[a,b]=C[i],[c,e]=C[i+1];
+      // chevron in the gap between two boxes
+      const horiz=b===e,mx=horiz?(a<c?P[i].x+bw+G/2:P[i].x-G/2):a,my=horiz?b:P[i].y+BH+RG/2;
+      const ang=horiz?(a<c?0:180):90;
+      h+=`<path class="chev" d="M-6 -7L4 0L-6 7Z" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${ang})"/>`}
+    steps.forEach(([t,k,g],i)=>{const p=P[i];
+      h+=`<g class="fn${g?" gate":""}"><rect x="${p.x.toFixed(1)}" y="${p.y}" width="${bw.toFixed(1)}" height="${BH}" rx="12"/><text x="${(p.x+14).toFixed(1)}" y="${p.y+27}">${esc(t)}</text><text class="k" x="${(p.x+14).toFixed(1)}" y="${p.y+47}">${esc(k)}</text></g>`});
+    if(!still)h+=`<circle class="dot" r="7"><animateMotion dur="${(steps.length*1.1).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    svg.innerHTML=h}
+  const flows=[...document.querySelectorAll(".flow")];
+  const ro=new ResizeObserver(es=>es.forEach(e=>drawFlow(e.target)));
+  flows.forEach(f=>{drawFlow(f);ro.observe(f)});
+
+  // chat demo
+  const CH={
+    pay:{
+      en:[["u","Send ₹500 to Ravi"],["v","Send ₹500 to Ravi from your savings account? Say “confirm” to go ahead."],["u","Confirm"],["v","Done. ₹500 sent to Ravi.","Balance checked"]],
+      hi:[["u","रवि को ₹500 भेजो"],["v","आपके सेविंग्स खाते से रवि को ₹500 भेजूँ? आगे बढ़ने के लिए “कन्फर्म” बोलिए।"],["u","कन्फर्म"],["v","हो गया। रवि को ₹500 भेज दिए गए।","बैलेंस जाँचा गया"]],
+      kn:[["u","ರವಿಗೆ ₹500 ಕಳುಹಿಸು"],["v","ನಿಮ್ಮ ಉಳಿತಾಯ ಖಾತೆಯಿಂದ ರವಿಗೆ ₹500 ಕಳುಹಿಸಲೇ? ಮುಂದುವರಿಯಲು “ಕನ್ಫರ್ಮ್” ಎಂದು ಹೇಳಿ."],["u","ಕನ್ಫರ್ಮ್"],["v","ಆಯಿತು. ರವಿಗೆ ₹500 ಕಳುಹಿಸಲಾಗಿದೆ.","ಬ್ಯಾಲೆನ್ಸ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ"]]},
+    card:{
+      en:[["u","I lost my debit card, block it"],["v","Block your debit card ending 4821? Say “confirm” to block it."],["u","Confirm"],["v","Done. Your debit card is blocked.","Card blocked"]],
+      hi:[["u","मेरा डेबिट कार्ड खो गया, ब्लॉक कर दो"],["v","4821 पर खत्म होने वाला डेबिट कार्ड ब्लॉक करूँ? “कन्फर्म” बोलिए।"],["u","कन्फर्म"],["v","हो गया। आपका डेबिट कार्ड ब्लॉक कर दिया गया है।","कार्ड ब्लॉक"]],
+      kn:[["u","ನನ್ನ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಕಳೆದುಹೋಗಿದೆ, ಬ್ಲಾಕ್ ಮಾಡಿ"],["v","4821 ರಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುವ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಮಾಡಲೇ? “ಕನ್ಫರ್ಮ್” ಎಂದು ಹೇಳಿ."],["u","ಕನ್ಫರ್ಮ್"],["v","ಆಯಿತು. ನಿಮ್ಮ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ.","ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ"]]},
+    scam:{
+      en:[["a","⚠ Scam alert: an SMS asking for your OTP to “unlock KYC” looks like fraud."],["u","Is it really from my bank?"],["v","No. Your bank never asks for your OTP. Don't reply and don't share it.","You're safe"]],
+      hi:[["a","⚠ धोखाधड़ी अलर्ट: “KYC अनलॉक” के लिए OTP माँगने वाला SMS फ्रॉड लगता है।"],["u","क्या यह सच में मेरे बैंक से है?"],["v","नहीं। आपका बैंक कभी OTP नहीं माँगता। जवाब न दें और OTP किसी को न बताएँ।","आप सुरक्षित हैं"]],
+      kn:[["a","⚠ ವಂಚನೆ ಎಚ್ಚರಿಕೆ: “KYC ಅನ್‌ಲಾಕ್” ಗಾಗಿ OTP ಕೇಳುವ SMS ವಂಚನೆಯಂತೆ ಕಾಣುತ್ತಿದೆ."],["u","ಇದು ನಿಜವಾಗಿಯೂ ನನ್ನ ಬ್ಯಾಂಕಿನಿಂದ ಬಂದಿದೆಯೇ?"],["v","ಇಲ್ಲ. ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಎಂದಿಗೂ OTP ಕೇಳುವುದಿಲ್ಲ. ಉತ್ತರಿಸಬೇಡಿ, OTP ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.","ನೀವು ಸುರಕ್ಷಿತವಾಗಿದ್ದೀರಿ"]]}
+  };
+  const msgs=document.getElementById("msgs");
+  let lang="en",scen="pay",run=0;
+  const bubble=([who,text,meta],last)=>{const d=document.createElement("div");d.className="m "+who+(last&&who==="v"?" ok":"");d.textContent=text;if(meta){const s=document.createElement("small");s.textContent="✓ "+meta;d.appendChild(s)}msgs.appendChild(d)};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function play(){const id=++run;msgs.textContent="";const list=CH[scen][lang];
+    if(still){list.forEach((m,i)=>bubble(m,i===list.length-1));return}
+    for(let i=0;i<list.length;i++){
+      if(list[i][0]!=="u"){const t=document.createElement("div");t.className="wv";t.setAttribute("aria-label","Vaani is speaking");t.innerHTML="<i></i><i></i><i></i><i></i><i></i>";msgs.appendChild(t);await wait(1000);if(id!==run)return;t.remove()}
+      else{await wait(550);if(id!==run)return}
+      bubble(list[i],i===list.length-1)}}
+  const group=(el,key,set)=>el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset[key]);play()});
+  group(document.getElementById("sc"),"s",v=>scen=v);
+  group(document.getElementById("lg"),"l",v=>lang=v);
+  document.getElementById("replay").addEventListener("click",play);
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.3});
+  io.observe(msgs);
+
+  // timeline
+  const tl=[["2021","SSLC, Cambridge Public School, Mandya: 96%"],["2023","PUC, Sri Ramakrishna Vidyashala, Mysuru: 95%. Joined RNSIT for B.E. CSE"],["2025","Rank 4 at Vishwakarma Awards (IIT Indore). OdooX Hackathon finalist"],["2026","L&T Techgium semi-finalist. Built VaaniShield and started WorkTap"],["Now","Final year at RNSIT with a CGPA of 8.51",1],["2027","Graduating in July, ready to join a team",1]];
+  document.getElementById("tl").innerHTML=tl.map(([y,t,h])=>`<div class="st${h?" hi":""}"><div class="y">${y}</div><p>${esc(t)}</p></div>`).join("");
+
+  // skills
+  const sk=[["GenAI and voice AI","#ff8a7a",["Agentic AI","LLM tool calling","Groq","Gemini","Ollama","Gnani.ai Prisma (STT)","Gnani.ai Timbre (TTS)"]],["Languages","#ffb36b",["Python","Java","JavaScript","C","SQL"]],["Backend and data","#5ee6c0",["FastAPI","Flask","Flask-SocketIO","Pydantic","REST APIs","WebSockets","PostgreSQL","SQLite","Docker","Streamlit","Git","Linux"]],["AI and ML","#ff6fa5",["PyTorch","YOLOv8","OpenCV","Scikit-learn","NumPy","Pandas","SciPy"]],["Embedded and edge","#8fb4ff",["Raspberry Pi","GPIO","I2C","ESP32","MLX90640 thermal camera","Stepper motors","Sensor fusion"]]];
+  document.getElementById("sk").innerHTML=sk.map(([h,c,l])=>`<div class="sg" style="border-top:3px solid ${c}"><h3 style="color:${c}">${h}</h3><div class="chips">${l.map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("");
+
+  // copy email
+  const cp=document.getElementById("copy");
+  cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("cc402994@gmail.com");cp.textContent="Copied"}catch(e){cp.textContent="Select and copy the address"}setTimeout(()=>cp.textContent="Copy email",2500)});
+}
+</script>
+</body>
+</html>
